@@ -1,0 +1,116 @@
+teriamakasih udah buka file txt ini.File ini digunakan untuk panduan 
+teman teman untuk kalibrasi yang akan dikombinasikan ke alat alat
+yang teman teman miliki 
+
+===========================Library=========================================
+# Mpu6050 => Adafruit MPU6050(Adafruit),Adafruit Unified Sensor(Adafruit),|
+ #include <Wire.h>(bawaan)                                                |
+                                                                          |
+# GPS neo-6m => TinyGPSPlus(Mikal Hart)                                   |
+#soil moisture => -                                                       |
+sensor ldr => -                                                           |
+===========================================================================
+
+==============================Paramater Soil=============================
+Tanah sangat basah  : 1200 - 1800                                       |
+Tanah lembap        : 1800 - 2800                                       |
+Tanah kering        : 2800 - 4095                                       |
+=========================================================================
+
+
+===============================Paramater Mpu6050=========================
+x = -
+y= -
+z- -
+
+Roll = -
+Pitch = -
+========================================================================  
+                                                                       |
+==================================WIRING================================
+| Soil Moisture | ESP32  |                                             |
+| ------------- | ------ |                                             |
+| VCC           | 3.3V   |                                             |
+| GND           | GND    |                                             |
+| AO            | GPIO34 |                                             |
+                                                                       |
+| MPU6050 | ESP32  |     
+| ------- | ------ |
+| VCC     | 3.3V   |
+| GND     | GND    |
+| SDA     | GPIO21 | 
+| SCL     | GPIO22 |
+
+| LDR Module | ESP32  |
+| ---------- | ------ |
+| VCC        | 3.3V   |
+| GND        | GND    |
+| AO         | GPIO35 |
+
+| GPS | ESP32  |
+| --- | ------ |
+| VCC | 5V*    |
+| GND | GND    |
+| TX  | GPIO16 |
+| RX  | GPIO17 |
+
+|OV2640 |ESP32|
+D0    -> GPIO5|
+D1    -> GPIO18|
+D2    -> GPIO19|
+D3    -> GPIO21|
+D4    -> GPIO36|
+D5    -> GPIO39|
+D6    -> GPIO34|
+D7    -> GPIO35|
+XCLK  -> GPIO0|
+PCLK  -> GPIO22|
+VSYNC -> GPIO25|
+HREF  -> GPIO23|
+               |
+SIOD  -> GPIO26|
+SIOC  -> GPIO27|
+
+=======================================================================
+
+==============================Penjelasan Sensor========================
+
+🌱 Soil Moisture Sensor
+Pengertian = Soil Moisture Sensor adalah sensor yang digunakan untuk mengukur kelembapan tanah.
+Soil Moisture Sensor bekerja dengan mengukur tingkat kelembapan tanah melalui perubahan sifat listrik pada tanah. 
+Ketika tanah mengandung banyak air, konduktivitas listrik tanah meningkat sehingga nilai yang dibaca sensor akan 
+berubah. Sebaliknya, ketika tanah kering, konduktivitas listrik menurun dan menghasilkan nilai yang berbeda. 
+ Data tersebut kemudian dikirim ke mikrokontroler untuk menentukan kondisi tanah, apakah basah, lembap, atau kering.
+
+LDR (Light Dependent Resistor)
+LDR bekerja berdasarkan perubahan nilai hambatan listrik akibat intensitas cahaya yang diterima. Saat cahaya yang 
+mengenai permukaan LDR semakin terang, hambatan listriknya akan semakin kecil. Sebaliknya, ketika kondisi gelap, 
+hambatan listriknya akan semakin besar. Perubahan hambatan tersebut diubah menjadi perubahan tegangan yang dapat
+dibaca oleh mikrokontroler sebagai informasi tingkat pencahayaan lingkungan.
+
+🛰️ GPS NEO-6M
+
+Cara Kerja:
+
+GPS NEO-6M bekerja dengan menerima sinyal dari beberapa satelit GPS yang mengorbit bumi. Modul GPS menghitung 
+waktu tempuh sinyal dari satelit ke penerima untuk menentukan posisi pengguna. Dari proses tersebut, GPS dapat
+ menghasilkan informasi berupa koordinat lintang (latitude), bujur (longitude), ketinggian, kecepatan, dan waktu. 
+ Semakin banyak satelit yang terhubung, semakin tinggi tingkat akurasi posisi yang diperoleh.
+
+ 🚁 Accelerometer (MPU6050)
+
+Cara Kerja:
+
+Accelerometer bekerja dengan mendeteksi perubahan percepatan pada tiga sumbu, yaitu sumbu X, Y, dan Z. Di dalam sensor 
+terdapat struktur mikro yang sangat kecil yang akan bergeser ketika sensor mengalami gerakan atau perubahan posisi. Pergeseran 
+tersebut diubah menjadi sinyal listrik yang menunjukkan arah dan besar percepatan. Data ini dapat digunakan untuk mengetahui kemiringan, 
+getaran, maupun gerakan suatu objek.
+
+🔄 Gyroscope (MPU6050)
+
+Cara Kerja:
+
+Gyroscope bekerja dengan mengukur kecepatan rotasi atau putaran pada tiga sumbu, yaitu X, Y, dan Z. Sensor ini mendeteksi
+ perubahan orientasi dan pergerakan sudut suatu objek. Ketika sensor berputar, elemen mikro di dalam gyroscope menghasilkan
+  perubahan sinyal yang kemudian diolah menjadi data kecepatan sudut. Informasi ini digunakan untuk mengetahui arah putaran 
+  dan menjaga kestabilan sistem seperti drone, robot, atau perangkat navigasi.

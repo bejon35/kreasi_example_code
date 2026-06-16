@@ -1,0 +1,288 @@
+Terima kasih sudah membuka file TXT ini.
+
+File ini digunakan sebagai panduan instalasi, wiring, pengumpulan dataset, dan training Machine Learning menggunakan Raspberry Pi dan GSR Sensor.
+
+=======================================================================
+
+=============================== LIBRARY ================================
+
+# Raspberry Pi
+
+* Python 3
+* spidev
+* csv (bawaan Python)
+* time (bawaan Python)
+* datetime (bawaan Python)
+
+# Machine Learning
+
+* pandas
+* scikit-learn
+* numpy
+
+Instalasi:
+
+pip install spidev pandas numpy scikit-learn
+
+=======================================================================
+
+============================== KOMPONEN ================================
+
+1. Raspberry Pi 4 / Raspberry Pi 5
+2. GSR Sensor
+3. MCP3008 ADC Converter
+4. Kabel Jumper
+5. Breadboard (Opsional)
+
+=======================================================================
+
+============================ PARAMETER GSR =============================
+
+Nilai GSR dapat berbeda tergantung sensor, kondisi kulit, dan lingkungan.
+
+Contoh Kalibrasi:
+
+Sangat Tenang      : 100 - 300
+Normal             : 300 - 600
+Tegang / Stres     : 600 - 1023
+
+Catatan:
+
+* Semakin tinggi konduktivitas kulit, nilai pembacaan dapat berubah.
+* Setiap pengguna memiliki karakteristik kulit yang berbeda.
+* Lakukan kalibrasi sebelum pengambilan data.
+
+=======================================================================
+
+============================= WIRING GSR ==============================
+
+| GSR Sensor | MCP3008 |
+| ---------- | ------- |
+| VCC        | 3.3V    |
+| GND        | GND     |
+| AO         | CH0     |
+
+---
+
+| MCP3008 | Raspberry Pi |
+| ------- | ------------ |
+| VDD     | 3.3V         |
+| VREF    | 3.3V         |
+| AGND    | GND          |
+| DGND    | GND          |
+| CLK     | GPIO11       |
+| DOUT    | GPIO9        |
+| DIN     | GPIO10       |
+| CS      | GPIO8        |
+
+=======================================================================
+
+=========================== AKTIFKAN SPI ==============================
+
+1. Buka Terminal
+
+sudo raspi-config
+
+2. Pilih
+
+Interface Options
+↓
+SPI
+↓
+Enable
+
+3. Restart Raspberry Pi
+
+sudo reboot
+
+4. Cek SPI
+
+ls /dev/spi*
+
+Jika muncul:
+
+/dev/spidev0.0
+/dev/spidev0.1
+
+Maka SPI berhasil diaktifkan.
+
+=======================================================================
+
+=========================== FORMAT DATASET ============================
+
+Contoh Dataset CSV
+
+timestamp,gsr,label
+2026-06-16 08:00:01,432,tenang
+2026-06-16 08:00:02,445,tenang
+2026-06-16 08:00:03,790,stres
+2026-06-16 08:00:04,820,stres
+
+=======================================================================
+
+=========================== PENJELASAN KOLOM ==========================
+
+timestamp
+Waktu saat data direkam.
+
+gsr
+Nilai sensor Galvanic Skin Response.
+
+label
+Kondisi yang ingin dipelajari oleh model Machine Learning.
+
+Contoh Label:
+
+tenang
+fokus
+lelah
+stres
+panik
+
+=======================================================================
+
+========================= ALUR MACHINE LEARNING =======================
+
+1. Akuisisi Data
+   ↓
+2. Simpan ke CSV
+   ↓
+3. Data Cleaning
+   ↓
+4. Exploratory Data Analysis (EDA)
+   ↓
+5. Feature Selection
+   ↓
+6. Training Model
+   ↓
+7. Evaluasi Model
+   ↓
+8. Prediksi Real-Time
+
+=======================================================================
+
+============================= DATA CLEANING ===========================
+
+Tujuan:
+
+Menghapus data yang bermasalah sebelum training.
+
+Langkah Umum:
+
+✓ Menghapus data kosong
+✓ Menghapus data duplikat
+✓ Memperbaiki format data
+✓ Menangani outlier
+
+Contoh:
+
+data.dropna()
+data.drop_duplicates()
+
+=======================================================================
+
+================================= EDA =================================
+
+EDA (Exploratory Data Analysis)
+
+Tujuan:
+
+Memahami karakteristik dataset sebelum training.
+
+Yang Dicek:
+
+✓ Jumlah data
+✓ Nilai minimum
+✓ Nilai maksimum
+✓ Nilai rata-rata
+✓ Distribusi label
+✓ Distribusi sensor
+
+Contoh:
+
+data.describe()
+
+=======================================================================
+
+============================ TRAINING MODEL ===========================
+
+Contoh Algoritma:
+
+1. Decision Tree
+2. Random Forest
+3. K-Nearest Neighbor (KNN)
+4. Logistic Regression
+5. Support Vector Machine (SVM)
+
+Rekomendasi Pemula:
+
+✓ Decision Tree
+✓ Random Forest
+
+=======================================================================
+
+=========================== PREDIKSI REALTIME =========================
+
+Sensor GSR
+↓
+Raspberry Pi
+↓
+Model Machine Learning
+↓
+Prediksi
+
+Contoh Hasil:
+
+GSR = 420
+Prediksi = TENANG
+
+GSR = 810
+Prediksi = STRES
+
+=======================================================================
+
+======================== PENJELASAN SENSOR GSR ========================
+
+🧠 Galvanic Skin Response (GSR)
+
+Pengertian:
+
+GSR adalah sensor yang digunakan untuk mengukur konduktivitas listrik pada kulit manusia.
+
+Cara Kerja:
+
+Ketika seseorang mengalami emosi tertentu seperti stres, takut, gugup, atau bersemangat, tubuh akan menghasilkan keringat dalam jumlah kecil yang sering kali tidak terlihat oleh mata.
+
+Keringat mengandung ion yang dapat meningkatkan kemampuan kulit untuk menghantarkan listrik.
+
+Sensor GSR mengukur perubahan konduktivitas tersebut dan mengubahnya menjadi nilai analog yang dapat dibaca oleh mikrokontroler atau Raspberry Pi.
+
+Semakin tinggi aktivitas kelenjar keringat, semakin besar perubahan nilai yang terdeteksi.
+
+=======================================================================
+
+========================== PENGEMBANGAN PROYEK ========================
+
+Sensor Tambahan yang Bisa Digabungkan:
+
+✓ MAX30102 (Detak Jantung)
+✓ MPU6050 (Gerakan dan Kemiringan)
+✓ GPS NEO-6M (Lokasi)
+✓ DHT22 (Suhu dan Kelembapan)
+✓ Camera Module (Ekspresi Wajah)
+
+Target Klasifikasi:
+
+✓ Tenang
+✓ Fokus
+✓ Lelah
+✓ Stres
+✓ Panik
+
+=======================================================================
+
+Terima kasih telah menggunakan panduan ini.
+
+Semoga proyek IoT dan Machine Learning yang dibuat berjalan lancar.
+
+Happy Coding 🚀🤖📊

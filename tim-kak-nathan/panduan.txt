@@ -1,0 +1,137 @@
+Terima kasih sudah membuka file TXT ini.
+
+File ini digunakan sebagai panduan instalasi, wiring, library, dan parameter sensor yang akan dikombinasikan dengan alat yang teman-teman miliki.
+
+=======================================================================
+
+=============================== LIBRARY ================================
+
+# MPU6050
+
+* Adafruit MPU6050 (Adafruit)
+* Adafruit Unified Sensor (Adafruit)
+* Wire.h (Bawaan Arduino IDE)
+
+# MAX30102
+
+* SparkFun MAX3010x Sensor Library
+* heartRate.h
+
+=======================================================================
+
+========================== PARAMETER DETAK JANTUNG =====================
+
+Detak Jantung Normal Dewasa : 60 - 100 BPM
+Detak Jantung Rendah        : < 60 BPM
+Detak Jantung Tinggi        : > 100 BPM
+
+Catatan:
+
+* BPM (Beat Per Minute) adalah jumlah denyut jantung per menit.
+* Hasil pembacaan dapat berbeda tergantung posisi jari dan kondisi sensor.
+* Pastikan jari menutupi area sensor secara penuh.
+
+=======================================================================
+
+=========================== PARAMETER MPU6050 ==========================
+
+Accelerometer
+
+X = Sumbu Kiri ↔ Kanan
+Y = Sumbu Depan ↔ Belakang
+Z = Sumbu Atas ↔ Bawah
+
+Gyroscope
+
+GX = Kecepatan Rotasi Sumbu X
+GY = Kecepatan Rotasi Sumbu Y
+GZ = Kecepatan Rotasi Sumbu Z
+
+Roll  = Kemiringan Kiri ↔ Kanan
+Pitch = Kemiringan Depan ↔ Belakang
+
+Nilai Diam (Perkiraan)
+
+AX ≈ 0
+AY ≈ 0
+AZ ≈ 16384
+
+GX ≈ 0
+GY ≈ 0
+GZ ≈ 0
+
+=======================================================================
+
+================================ WIRING ===============================
+
+| MPU6050 | ESP32-C3 |
+| ------- | -------- |
+| VCC     | 3.3V     |
+| GND     | GND      |
+| SDA     | GPIO8    |
+| SCL     | GPIO9    |
+
+---
+
+| MAX30102 | ESP32-C3 |
+| -------- | -------- |
+| VIN      | 3.3V     |
+| GND      | GND      |
+| SDA      | GPIO8    |
+| SCL      | GPIO9    |
+
+Catatan:
+MPU6050 dan MAX30102 menggunakan protokol I2C sehingga SDA dan SCL dapat digunakan secara bersamaan pada pin yang sama.
+
+=======================================================================
+
+======================== PENJELASAN SENSOR =============================
+
+❤️ MAX30102 (Heart Rate Sensor)
+
+Pengertian:
+
+MAX30102 adalah sensor biometrik yang digunakan untuk mengukur detak jantung dan kadar oksigen dalam darah (SpO2). Sensor ini banyak digunakan pada smartwatch, alat kesehatan, dan sistem monitoring kesehatan berbasis IoT.
+
+Cara Kerja:
+
+MAX30102 bekerja dengan memancarkan cahaya LED merah dan inframerah ke ujung jari pengguna. Darah akan menyerap sebagian cahaya tersebut dan memantulkan sisanya kembali ke sensor.
+
+Ketika jantung berdetak, volume darah yang mengalir berubah sehingga jumlah cahaya yang dipantulkan juga berubah. Perubahan inilah yang digunakan untuk menghitung jumlah denyut jantung per menit (BPM).
+
+---
+
+🚁 Accelerometer (MPU6050)
+
+Pengertian:
+
+Accelerometer merupakan sensor yang digunakan untuk mengukur percepatan dan kemiringan pada tiga sumbu yaitu X, Y, dan Z.
+
+Cara Kerja:
+
+Accelerometer bekerja dengan mendeteksi perubahan percepatan pada setiap sumbu. Di dalam sensor terdapat struktur mikro yang akan bergeser saat terjadi gerakan atau perubahan posisi.
+
+Perubahan tersebut diubah menjadi sinyal listrik yang kemudian diolah menjadi data percepatan. Data ini dapat digunakan untuk mendeteksi gerakan, kemiringan, getaran, maupun posisi suatu objek.
+
+---
+
+🔄 Gyroscope (MPU6050)
+
+Pengertian:
+
+Gyroscope merupakan sensor yang digunakan untuk mengukur kecepatan rotasi atau putaran suatu objek pada tiga sumbu.
+
+Cara Kerja:
+
+Gyroscope mendeteksi perubahan orientasi dan putaran pada sumbu X, Y, dan Z. Saat sensor berputar, elemen mikro di dalamnya menghasilkan perubahan sinyal yang kemudian diubah menjadi data kecepatan sudut.
+
+Data tersebut digunakan untuk mengetahui arah putaran, menjaga kestabilan sistem, mendeteksi gerakan kepala, navigasi robot, drone, maupun perangkat IoT lainnya.
+
+=======================================================================
+
+Alamat I2C Umum
+
+MPU6050  = 0x68
+MAX30102 = 0x57
+
+=======================================================================

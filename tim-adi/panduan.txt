@@ -1,0 +1,312 @@
+Terima kasih sudah membuka file TXT ini.
+
+File ini digunakan sebagai panduan penggunaan model YOLO yang telah selesai dilatih dan menghasilkan file best.pt.
+
+=======================================================================
+
+============================= APA ITU BEST.PT ==========================
+
+best.pt adalah file model hasil training YOLO yang memiliki performa terbaik selama proses pelatihan.
+
+File ini berisi:
+
+✓ Bobot (Weights)
+✓ Arsitektur Model
+✓ Parameter Hasil Training
+
+File ini digunakan untuk:
+
+✓ Deteksi Objek
+✓ Prediksi Real-Time
+✓ Deploy ke Raspberry Pi
+✓ Deploy ke Jetson Nano
+✓ Deploy ke ESP32-CAM (melalui server)
+✓ Deploy ke Cloud
+
+=======================================================================
+
+=========================== STRUKTUR FOLDER ============================
+
+project/
+
+├── best.pt
+├── detect.py
+├── image.jpg
+├── video.mp4
+└── webcam.py
+
+=======================================================================
+
+============================= INSTALASI ================================
+
+Install YOLO:
+
+pip install ultralytics
+
+Cek Instalasi:
+
+yolo checks
+
+=======================================================================
+
+========================== MEMUAT MODEL ================================
+
+Python:
+
+from ultralytics import YOLO
+
+model = YOLO("best.pt")
+
+=======================================================================
+
+========================= DETEKSI DARI GAMBAR ==========================
+
+from ultralytics import YOLO
+
+model = YOLO("best.pt")
+
+results = model("gambar.jpg")
+
+results[0].show()
+
+=======================================================================
+
+========================= SIMPAN HASIL DETEKSI =========================
+
+from ultralytics import YOLO
+
+model = YOLO("best.pt")
+
+results = model(
+"gambar.jpg",
+save=True
+)
+
+=======================================================================
+
+Hasil akan tersimpan pada:
+
+runs/
+└── detect/
+└── predict/
+
+=======================================================================
+
+========================= DETEKSI DARI VIDEO ===========================
+
+from ultralytics import YOLO
+
+model = YOLO("best.pt")
+
+results = model(
+"video.mp4",
+save=True
+)
+
+=======================================================================
+
+======================== DETEKSI DARI WEBCAM ===========================
+
+from ultralytics import YOLO
+import cv2
+
+model = YOLO("best.pt")
+
+cap = cv2.VideoCapture(0)
+
+while True:
+
+```
+ret, frame = cap.read()
+
+if not ret:
+    break
+
+results = model(frame)
+
+frame = results[0].plot()
+
+cv2.imshow(
+    "YOLO Detection",
+    frame
+)
+
+if cv2.waitKey(1) == 27:
+    break
+```
+
+cap.release()
+cv2.destroyAllWindows()
+
+=======================================================================
+
+========================= MENAMPILKAN KELAS ============================
+
+from ultralytics import YOLO
+
+model = YOLO("best.pt")
+
+print(model.names)
+
+Contoh Output:
+
+{
+0: 'fire',
+1: 'smoke'
+}
+
+=======================================================================
+
+====================== MENGETAHUI HASIL DETEKSI ========================
+
+for box in results[0].boxes:
+
+```
+class_id = int(box.cls[0])
+
+confidence = float(box.conf[0])
+
+print(class_id)
+
+print(confidence)
+```
+
+=======================================================================
+
+======================== MENAMPILKAN NAMA KELAS ========================
+
+for box in results[0].boxes:
+
+```
+class_id = int(box.cls[0])
+
+class_name = model.names[class_id]
+
+confidence = float(box.conf[0])
+
+print(
+    f"{class_name}: {confidence:.2f}"
+)
+```
+
+Contoh:
+
+fire : 0.98
+smoke : 0.93
+
+=======================================================================
+
+========================== DETEKSI API =================================
+
+Misal model dilatih untuk:
+
+0 = fire
+1 = smoke
+
+Contoh:
+
+if class_name == "fire":
+
+```
+print("🔥 API TERDETEKSI")
+```
+
+=======================================================================
+
+========================= AKSI SAAT TERDETEKSI =========================
+
+Jika objek terdeteksi, sistem dapat:
+
+✓ Menyalakan Buzzer
+✓ Mengirim Notifikasi Telegram
+✓ Mengirim Data MQTT
+✓ Mengirim Data Firebase
+✓ Menyimpan Foto
+✓ Menyimpan Video
+✓ Mengaktifkan Alarm
+
+=======================================================================
+
+========================== DEPLOY RASPBERRY PI =========================
+
+Laptop / PC
+↓
+Training YOLO
+↓
+best.pt
+↓
+Copy ke Raspberry Pi
+↓
+python detect.py
+↓
+Deteksi Real-Time
+
+=======================================================================
+
+========================= CONTOH PROYEK IOT ============================
+
+🔥 Fire Detection System
+
+Pi Camera
+↓
+YOLO (best.pt)
+↓
+Raspberry Pi
+↓
+Buzzer + Telegram + Dashboard
+
+---
+
+🚗 Smart Parking
+
+Kamera
+↓
+YOLO
+↓
+Deteksi Mobil
+↓
+Hitung Slot Kosong
+
+---
+
+👥 People Counter
+
+Kamera
+↓
+YOLO
+↓
+Deteksi Orang
+↓
+Hitung Jumlah Pengunjung
+
+---
+
+🦺 Safety Monitoring
+
+Kamera
+↓
+YOLO
+↓
+Deteksi Helm
+Deteksi Rompi
+Deteksi APD
+
+=======================================================================
+
+========================== TIPS OPTIMASI ===============================
+
+Untuk Raspberry Pi:
+
+✓ Gunakan YOLOv8n
+✓ Gunakan YOLO11n
+✓ Gunakan ukuran gambar 320 atau 416
+✓ Gunakan Raspberry Pi 5 jika memungkinkan
+✓ Gunakan kipas pendingin
+
+=======================================================================
+
+Terima kasih telah menggunakan panduan ini.
+
+Semoga proyek Computer Vision dan Artificial Intelligence yang dibuat berjalan lancar.
+
+Happy Coding 🚀🤖🔥
